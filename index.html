@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema de monitoramento em tempo real da disponibilidade do Kauan para jogatina.">
+  <meta name="theme-color" content="#0D1117">
+  <title>Kauan Status</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <i data-lucide="activity" class="brand-icon" aria-hidden="true"></i>
+        <span class="brand-name">Kauan Status</span>
+      </div>
+      <div class="system-status" title="Todos os sistemas operacionais">
+        <span class="pulse pulse--ok" aria-hidden="true"></span>
+        <span class="mono">sistema operacional</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="card main-card" id="main-card" aria-live="polite">
+        <div class="card-label mono">
+          <i data-lucide="radar" aria-hidden="true"></i>
+          <span>health-check // kauan.service</span>
+        </div>
+
+        <h1 class="question">Kauan está disponível hoje?</h1>
+
+        <div class="answer-wrap">
+          <span class="status-icon" id="status-icon" aria-hidden="true"></span>
+          <p class="answer" id="answer">...</p>
+        </div>
+
+        <p class="message" id="message">Consultando a escala...</p>
+
+        <div class="badge mono" id="badge">
+          <span class="pulse" aria-hidden="true"></span>
+          <span id="badge-text">carregando</span>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card stat">
+          <div class="stat-label"><i data-lucide="calendar" aria-hidden="true"></i> Data atual</div>
+          <p class="stat-value mono" id="today-date">--</p>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label"><i data-lucide="sunrise" aria-hidden="true"></i> Status de amanhã</div>
+          <p class="stat-value mono" id="tomorrow-status">--</p>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label"><i data-lucide="gamepad-2" aria-hidden="true"></i> Próxima folga</div>
+          <p class="stat-value mono" id="next-off">--</p>
+        </article>
+
+        <article class="card stat">
+          <div class="stat-label"><i data-lucide="timer" aria-hidden="true"></i> Próxima mudança de status</div>
+          <p class="stat-value mono countdown" id="countdown">--:--:--</p>
+        </article>
+      </section>
+
+      <section class="card week">
+        <div class="week-header">
+          <div class="stat-label"><i data-lucide="calendar-range" aria-hidden="true"></i> Próximos 7 dias</div>
+          <div class="legend mono">
+            <span><span class="dot dot--off"></span>folga</span>
+            <span><span class="dot dot--work"></span>trabalho</span>
+          </div>
+        </div>
+        <ol class="week-list" id="week-list"></ol>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>Monitoramento automatizado de um CLT em escala alternada.</p>
+      <p class="disclaimer">
+        * Estar de folga não garante disponibilidade real. A escala não considera compromissos
+        pessoais, namorada, família, cansaço, nem mudanças repentinas no trabalho. SLA: 0%.
+      </p>
+    </footer>
+  </div>
+
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
